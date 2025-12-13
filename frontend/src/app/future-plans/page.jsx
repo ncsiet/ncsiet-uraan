@@ -2,8 +2,7 @@
 
 import { motion, useInView } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
-import WaveDivider from '@/components/generic/WaveDivider';
-import { Rocket, TrendingUp, Globe, Laptop, Tent, Bird, Users, Lightbulb, Map, FileText } from 'lucide-react';
+import { Rocket, TrendingUp, Globe, Microscope, Lightbulb, Cpu, Users, Building, Handshake } from 'lucide-react';
 
 // Animated counter component for impact goals
 const ImpactCounter = ({ end, duration = 2 }) => {
@@ -18,7 +17,6 @@ const ImpactCounter = ({ end, duration = 2 }) => {
       const startTime = Date.now();
       const endTime = startTime + (duration * 1000);
 
-      // Extract numeric value
       const numericEnd = typeof end === 'string'
         ? parseInt(end.replace(/[^0-9]/g, ''))
         : end;
@@ -31,9 +29,8 @@ const ImpactCounter = ({ end, duration = 2 }) => {
         if (progress < 1) {
           const currentCount = Math.floor(numericEnd * progress);
 
-          // Format based on original format
           if (typeof end === 'string') {
-            if (end.includes('Million')) {
+            if (end.includes('Million') || end.includes('million')) {
               setCount(`${Math.max(0, Math.floor(currentCount / 1000000))} Million`);
             } else if (end.includes('+')) {
               setCount(`${currentCount.toLocaleString()}+`);
@@ -59,123 +56,92 @@ const ImpactCounter = ({ end, duration = 2 }) => {
   return <span ref={ref}>{count}</span>;
 };
 
-export default function FuturePlansPage() {
-  const futurePlans = [
+export default function Vision2030Page() {
+  const contributions = [
     {
-      year: '2025-2026',
-      phase: 'Foundation & Launch',
+      title: 'Science for National Needs',
+      description: 'Strengthening research in agriculture, climate, health, water, and energy. Enabling research translation for real-world application.',
+      icon: Microscope
+    },
+    {
+      title: 'Innovation & Economic Growth',
+      description: 'Commercialization pathways, startup acceleration, innovation grants, IP support.',
+      icon: Lightbulb
+    },
+    {
+      title: 'Emerging Technologies for Competitiveness',
+      description: 'AI, biotech, quantum, clean energy, space, robotics—Pakistan\'s future growth sectors.',
+      icon: Cpu
+    },
+    {
+      title: 'Youth Empowerment',
+      description: 'Pathways for scientists, freelancers, and innovators to join Pakistan\'s innovation economy.',
+      icon: Users
+    },
+    {
+      title: 'Digital & Gender Inclusion',
+      description: 'National programs for underserved communities, rural regions, and women in STEM.',
+      icon: Building
+    },
+    {
+      title: 'Science Diplomacy & Global Integration',
+      description: 'MoUs, exchange programs, global mentoring, and multilateral research partnerships.',
+      icon: Handshake
+    }
+  ];
+
+  const roadmap = [
+    {
+      phase: 'Phase 1: Launch & National Footprint',
+      year: '2025–2026',
       icon: Rocket,
-      color: 'from-blue-600 to-cyan-500',
-      initiatives: [
-        {
-          title: 'National Innovation & Emerging Tech Academy (NITA)',
-          description: 'Hybrid academy offering certified short courses and bootcamps in AI, Quantum, Biotech, Space Tech, and Clean Energy',
-          features: ['Global faculty', 'Diaspora mentors', 'Virtual labs']
-        },
-        {
-          title: 'NCSIET LaunchPad: University Innovation Labs',
-          description: 'Fully-equipped LaunchPad Labs in universities nationwide serving as real-world R&D spaces',
-          features: ['BioNext labs', 'AI Frontier hubs', 'AstroLab facilities']
-        },
-        {
-          title: 'FutureMakers: National Youth Tech Innovation Challenge',
-          description: 'Pakistan\'s largest annual youth-driven innovation competition',
-          features: ['AI solutions', 'Climate tech', 'Health innovations', 'Smart agriculture']
-        }
+      color: 'from-green-600 to-emerald-500',
+      items: [
+        'Institutional setup, governance, board formation',
+        'Launch of flagship programs & partnerships',
+        'National Innovation Mapping',
+        'Establish sectoral working groups'
       ]
     },
     {
-      year: '2026-2028',
-      phase: 'Expansion & Scale',
+      phase: 'Phase 2: Ecosystem Strengthening',
+      year: '2026–2028',
       icon: TrendingUp,
-      color: 'from-purple-600 to-pink-500',
-      initiatives: [
-        {
-          title: 'Agri+Bio Nexus Accelerator',
-          description: 'Specialized accelerator for agri-tech and bio-innovation ventures',
-          features: ['Food security solutions', 'Soil innovation', 'Health challenges', 'Female-led ventures']
-        },
-        {
-          title: 'Sci-to-Startup Mentorship Exchange',
-          description: 'Connecting scientific researchers with startup founders and commercialization experts',
-          features: ['One-on-one mentorship', 'Cohort programs', 'Policy advisors', 'Product development']
-        },
-        {
-          title: 'TechPolicy Talks: Dialogue Series',
-          description: 'High-level national and regional policy roundtables',
-          features: ['AI governance', 'Synthetic biology ethics', 'Climate innovation', 'Tech regulation']
-        },
-        {
-          title: 'Global Research & Innovation Fellowship (GRIF)',
-          description: 'Send 100+ young Pakistanis abroad annually for international fellowships',
-          features: ['3-6 month programs', 'Science diplomacy', 'Emerging tech R&D', 'Innovation policy']
-        }
+      color: 'from-emerald-600 to-teal-500',
+      items: [
+        'Establish NITA & LaunchPad University Labs',
+        'Expand programs into all provinces',
+        'Initiate cross-border research & donor-funded initiatives',
+        'Launch global research fellowships (GRIF)'
       ]
     },
     {
-      year: '2028-2030',
-      phase: 'Global Integration',
+      phase: 'Phase 3: Global Positioning',
+      year: '2028–2030',
       icon: Globe,
-      color: 'from-green-600 to-teal-500',
-      initiatives: [
-        {
-          title: 'Greentech for Pakistan Platform',
-          description: 'Dedicated green entrepreneurship platform supporting climate solutions',
-          features: ['Solar innovation', 'Agri-water tech', 'Clean energy', 'Climate Resilience Labs']
-        },
-        {
-          title: 'National Innovation Curriculum Development Hub',
-          description: 'Collaborate with HEC, TVET, and STEAM educators for future-ready curriculum',
-          features: ['Emerging tech modules', 'Design thinking', 'Ethics & foresight', 'Entrepreneurship']
-        },
-        {
-          title: 'Young Changemakers Recognition & Microgrants',
-          description: 'Annual program offering national recognition and seed funding',
-          features: ['AI for SDGs', 'Women in Innovation', 'Rural Science Heroes', 'Under-30 innovators']
-        },
-        {
-          title: 'One Million Youth in Tech Campaign',
-          description: 'Nationwide campaign to skill, connect, and empower 1M Pakistani youth',
-          features: ['AI training', 'Blockchain', 'Biotech', 'Green tech']
-        }
+      color: 'from-teal-600 to-green-500',
+      items: [
+        'Pakistan Science & Innovation Expo',
+        'Joint international research centers',
+        'Diaspora science exchange platform',
+        '50+ foresight & policy outputs shaping national STI strategy'
       ]
     }
   ];
 
-  const expansionVision = [
-    {
-      title: 'SciConnect Global Exchange Platform',
-      description: 'Digital portal for cross-border research, knowledge sharing, and diaspora collaboration',
-      icon: Laptop
-    },
-    {
-      title: 'Pakistan Science & Innovation Expo',
-      description: 'Annual mega event showcasing youth science, university research, startups, and frontier tech',
-      icon: Tent
-    },
-    {
-      title: 'Digital Science TV / Podcast Series',
-      description: 'Weekly content spotlighting national and global breakthroughs, science stories, and expert voices',
-      icon: Laptop
-    },
-    {
-      title: 'Science for Peace & Diplomacy Track',
-      description: 'Position Pakistan in science diplomacy via WEF, UN, BRICS, G77, and OIC platforms',
-      icon: Bird
-    }
-  ];
-
-  const impactGoals = [
-    { metric: '1 Million', description: 'Youth trained in emerging tech by 2030', icon: Users },
-    { metric: '1,000+', description: 'Youth-led innovations funded', icon: Lightbulb },
-    { metric: '50+', description: 'Policy & tech foresight briefs published', icon: FileText },
-    { metric: '100+', description: 'Districts reached with science outreach', icon: Map }
+  const targets = [
+    { metric: '1,000,000', description: 'Youth trained in emerging technologies', icon: Users },
+    { metric: '1,000+', description: 'Innovations and startups funded', icon: Lightbulb },
+    { metric: '50+', description: 'Foresight & policy briefs published', icon: Microscope },
+    { metric: '20+', description: 'Innovation labs launched nationwide', icon: Building },
+    { metric: '100', description: 'Districts reached with science outreach', icon: Globe },
+    { metric: '15+', description: 'Global partnerships formed', icon: Handshake }
   ];
 
   return (
     <main className="w-full overflow-x-hidden">
       {/* Hero Section */}
-      <section className="relative py-32 px-8 bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 text-white overflow-hidden">
+      <section className="relative py-32 px-8 pt-44 bg-gradient-to-br from-green-900 via-emerald-800 to-teal-900 text-white overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
@@ -194,7 +160,7 @@ export default function FuturePlansPage() {
               transition={{ delay: 0.2 }}
               className="inline-block px-6 py-2 rounded-full border-2 border-white/50 text-white text-sm font-medium tracking-wider backdrop-blur-sm bg-white/10 mb-6"
             >
-              STRATEGIC ROADMAP 2025-2030
+              STRATEGIC ROADMAP
             </motion.span>
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
@@ -202,7 +168,7 @@ export default function FuturePlansPage() {
               transition={{ delay: 0.3 }}
               className="text-5xl md:text-7xl font-bold mb-6"
             >
-              Future Plans
+              Vision 2030
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 30 }}
@@ -210,13 +176,13 @@ export default function FuturePlansPage() {
               transition={{ delay: 0.4 }}
               className="text-xl md:text-2xl text-white/90 max-w-4xl mx-auto"
             >
-              Transforming potential into performance — building Pakistan's innovation future
+              Our Contribution to Pakistan's Development
             </motion.p>
           </motion.div>
         </div>
       </section>
 
-      {/* Timeline */}
+      {/* Contributions */}
       <section className="py-20 px-8 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <motion.div
@@ -226,76 +192,33 @@ export default function FuturePlansPage() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              3-Phase Strategic Vision
+              Our Contribution to Pakistan's Development
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              A comprehensive roadmap to position Pakistan as a global innovation leader
-            </p>
           </motion.div>
 
-          <div className="space-y-16">
-            {futurePlans.map((phase, index) => (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {contributions.map((item, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="relative"
+                transition={{ delay: index * 0.1 }}
+                whileHover={{ y: -10 }}
+                className="bg-white p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all text-center"
               >
-                {/* Timeline Line */}
-                {index < futurePlans.length - 1 && (
-                  <div className="absolute left-1/2 top-32 bottom-0 w-1 bg-gradient-to-b from-blue-200 to-transparent transform -translate-x-1/2 hidden lg:block" />
-                )}
-
-                <div className="bg-white rounded-3xl shadow-xl overflow-hidden">
-                  {/* Header */}
-                  <div className={`bg-gradient-to-r ${phase.color} p-8 text-white`}>
-                    <div className="flex items-center gap-4 mb-4">
-                      <phase.icon className="w-12 h-12" strokeWidth={2} />
-                      <div>
-                        <div className="text-sm font-semibold opacity-90">{phase.year}</div>
-                        <h3 className="text-3xl font-bold">{phase.phase}</h3>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Initiatives */}
-                  <div className="p-8">
-                    <div className="grid md:grid-cols-2 gap-6">
-                      {phase.initiatives.map((initiative, idx) => (
-                        <motion.div
-                          key={idx}
-                          initial={{ opacity: 0, y: 20 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true }}
-                          transition={{ delay: idx * 0.1 }}
-                          className="border-l-4 border-blue-500 pl-6 py-2"
-                        >
-                          <h4 className="text-xl font-bold text-gray-900 mb-3">{initiative.title}</h4>
-                          <p className="text-gray-600 mb-4">{initiative.description}</p>
-                          <div className="flex flex-wrap gap-2">
-                            {initiative.features.map((feature, featureIdx) => (
-                              <span
-                                key={featureIdx}
-                                className="px-3 py-1 bg-blue-50 text-blue-600 text-sm rounded-full"
-                              >
-                                {feature}
-                              </span>
-                            ))}
-                          </div>
-                        </motion.div>
-                      ))}
-                    </div>
-                  </div>
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-100 to-emerald-100 flex items-center justify-center mb-6 mx-auto">
+                  <item.icon className="w-7 h-7 text-green-600" strokeWidth={2} />
                 </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h3>
+                <p className="text-gray-600 leading-relaxed">{item.description}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Expansion Vision 2026-2028 */}
+      {/* Strategic Roadmap */}
       <section className="py-20 px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <motion.div
@@ -305,38 +228,58 @@ export default function FuturePlansPage() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Expansion Vision (2026-2028)
+              NCSIET 2030 Strategic Roadmap
             </h2>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {expansionVision.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -10 }}
-                className="bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-3xl text-center"
-              >
-                <div className="mb-4 flex justify-center">
-                  <item.icon className="w-12 h-12 text-blue-600" strokeWidth={2} />
+          <div className="relative pl-8 md:pl-16">
+            {/* Vertical Timeline Line */}
+            <div className="absolute left-4 md:left-8 top-8 bottom-8 w-1 bg-gradient-to-b from-green-500 via-emerald-500 to-teal-500"></div>
+
+            <div className="space-y-8">
+              {roadmap.map((phase, index) => (
+                <div key={index} className="relative">
+                  {/* Timeline Dot */}
+                  <div className="absolute -left-[1.625rem] md:-left-[2.625rem] top-12 w-6 h-6 rounded-full bg-white border-4 border-green-500 shadow-lg z-10"></div>
+
+                  <motion.div
+                    initial={{ opacity: 0, x: 50 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                    className="bg-gray-50 rounded-3xl overflow-hidden shadow-lg"
+                  >
+                    <div className={`bg-gradient-to-r ${phase.color} p-6 text-white`}>
+                      <div className="flex items-center gap-4">
+                        <phase.icon className="w-10 h-10" strokeWidth={2} />
+                        <div>
+                          <div className="text-sm font-semibold opacity-90">{phase.year}</div>
+                          <h3 className="text-2xl font-bold">{phase.phase}</h3>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="p-8">
+                      <ul className="space-y-4">
+                        {phase.items.map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-3">
+                            <svg className="w-6 h-6 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span className="text-gray-700">{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </motion.div>
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-3">{item.title}</h3>
-                <p className="text-sm text-gray-600">{item.description}</p>
-              </motion.div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Impact Goals */}
-      <section className="relative bg-gray-50 overflow-hidden">
-        {/* Top Wave Divider */}
-        <WaveDivider position="top" color="gray-dark" />
-
-        <div className="py-20 px-8 bg-gradient-to-br from-blue-900 to-purple-900 text-white">
+      {/* 2030 National Targets */}
+      <section className="py-20 px-8 bg-gradient-to-br from-green-800 to-emerald-900 text-white mb-30">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -345,12 +288,12 @@ export default function FuturePlansPage() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              By 2030: National Impact Goals
+              2030 National Targets
             </h2>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {impactGoals.map((goal, index) => (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {targets.map((target, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 30 }}
@@ -358,27 +301,23 @@ export default function FuturePlansPage() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ scale: 1.05, y: -5 }}
-                className="text-center bg-white/5 backdrop-blur-sm p-6 rounded-3xl border border-white/10 hover:border-white/20 transition-all"
+                className="text-center bg-white/5 backdrop-blur-sm p-8 rounded-3xl border border-white/10 hover:border-white/20 transition-all"
               >
                 <div className="mb-4 flex justify-center">
-                  <goal.icon className="w-16 h-16 text-white" strokeWidth={2} />
+                  <target.icon className="w-12 h-12 text-white" strokeWidth={2} />
                 </div>
-                <div className="text-5xl font-bold mb-3">
-                  <ImpactCounter end={goal.metric} duration={2.5} />
+                <div className="text-4xl font-bold mb-3">
+                  <ImpactCounter end={target.metric} duration={2.5} />
                 </div>
-                <p className="text-white/90">{goal.description}</p>
+                <p className="text-white/90">{target.description}</p>
               </motion.div>
             ))}
           </div>
         </div>
-        </div>
-
-        {/* Bottom Wave Divider */}
-        <WaveDivider position="bottom" color="gray-dark" />
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-8 bg-gradient-to-br from-cyan-500 to-blue-600 text-white">
+      <section className="py-20 px-8 bg-gradient-to-br from-green-600 to-emerald-700 text-white mb-30">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -391,18 +330,12 @@ export default function FuturePlansPage() {
             <p className="text-xl mb-10 text-white/90">
               Join us in building Pakistan's science and innovation future
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex justify-center">
               <a
-                href="/get-involved"
-                className="px-8 py-4 bg-white text-blue-600 font-semibold rounded-full hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl"
+                href="/about"
+                className="px-8 py-4 bg-white text-green-700 font-semibold rounded-full hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl"
               >
-                Get Involved
-              </a>
-              <a
-                href="/programs"
-                className="px-8 py-4 bg-white/10 backdrop-blur-sm border-2 border-white text-white font-semibold rounded-full hover:bg-white/20 transition-all"
-              >
-                Explore Programs
+                About NCSIET
               </a>
             </div>
           </motion.div>

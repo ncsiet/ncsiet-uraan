@@ -12,22 +12,32 @@ const Nav = () => {
 
   const menuItems = [
     { name: "Home", href: "/" },
+    { name: "About", href: "/about" },
+    { name: "Vision 2030", href: "/future-plans" },
     { name: "Uraan", href: "/uraan" },
     { name: "Applicants", href: "/uraan/applicants" },
   ];
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
+  // Pages where navbar should always be visible
+  const alwaysShowNavPages = ['/about', '/future-plans'];
+  const shouldAlwaysShow = alwaysShowNavPages.includes(pathname);
+
   useEffect(() => {
     const handleScroll = () => {
-      const scrolled = window.scrollY > 100;
-      setShowNav(scrolled);
+      if (shouldAlwaysShow) {
+        setShowNav(true);
+      } else {
+        const scrolled = window.scrollY > 100;
+        setShowNav(scrolled);
+      }
     };
 
     handleScroll(); // check on mount
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [shouldAlwaysShow]);
 
   return (
     <AnimatePresence>

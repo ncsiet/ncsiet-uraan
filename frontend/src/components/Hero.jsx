@@ -65,6 +65,8 @@ const Hero = () => {
 
    const menuItems = [
     { name: "Home", href: "/" },
+    { name: "About", href: "/about" },
+    { name: "Vision 2030", href: "/future-plans" },
     { name: "Uraan", href: "/uraan" },
     { name: "Applicants", href: "/uraan/applicants" },
   ];
@@ -403,32 +405,6 @@ const Hero = () => {
                 </motion.span>
               )}
             </p>
-
-            {/* CTA Buttons (Visible for all devices) */}
-            {/* <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: subtitleTyping.isComplete ? 1 : 0, y: subtitleTyping.isComplete ? 0 : 20 }}
-              transition={{ duration: 0.5 }}
-              className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4"
-            >
-              <motion.a
-                href="/uraan"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-16 py-5 rounded-full bg-green-600 text-white font-bold text-xl hover:bg-green-700 transition-all duration-300 shadow-md hover:shadow-lg"
-              >
-                Uraan
-              </motion.a>
-
-              <motion.a
-                href="/uraan/applicants"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-16 py-5 rounded-full bg-white text-green-600 font-bold text-xl hover:bg-gray-100 transition-all duration-300 shadow-md hover:shadow-lg border-2 border-green-600"
-              >
-                Applicants
-              </motion.a>
-            </motion.div> */}
             </motion.div>
           </AnimatePresence>
         </div>

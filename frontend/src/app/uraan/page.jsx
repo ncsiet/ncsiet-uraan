@@ -58,6 +58,8 @@ export default function UraanPage() {
 
   const menuItems = [
     { name: "Home", href: "/" },
+    { name: "About", href: "/about" },
+    { name: "Vision 2030", href: "/future-plans" },
     { name: "Uraan", href: "/uraan" },
     { name: "Applicants", href: "/uraan/applicants" },
   ];
@@ -726,83 +728,6 @@ export default function UraanPage() {
               </div>
             </motion.div>
           </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="py-12 sm:py-16 px-6 sm:px-8 bg-gradient-to-br from-green-800 to-emerald-900 relative overflow-hidden">
-        <div className="max-w-6xl mx-auto relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-            className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6"
-          >
-            {[
-              { label: 'Prize Pool', value: 'PKR 5M+', icon: Trophy },
-              { label: 'Participants', value: '300+', icon: Sparkles },
-              { label: 'Phases', value: '3', icon: CheckCircle },
-            ].map((stat, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{
-                  delay: index * 0.15,
-                  duration: 0.6,
-                }}
-                whileHover={{
-                  y: -5,
-                  transition: { duration: 0.3 }
-                }}
-                className="relative group cursor-pointer"
-              >
-                {/* Card Container */}
-                <div className="relative bg-white rounded-2xl p-6 sm:p-8 shadow-lg hover:shadow-xl transition-all">
-                  {/* Content */}
-                  <div className="relative z-10 text-center">
-                    {/* Icon */}
-                    <div className="flex justify-center mb-3">
-                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br from-green-600 to-emerald-500 flex items-center justify-center shadow-lg">
-                        <stat.icon className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
-                      </div>
-                    </div>
-
-                    {/* Value */}
-                    <div className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2">
-                      {stat.value}
-                    </div>
-
-                    {/* Label */}
-                    <div className="text-xs sm:text-sm font-semibold text-gray-600 uppercase tracking-wider">
-                      {stat.label}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {/* View Applicants Link */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.5 }}
-            className="text-center mt-8"
-          >
-            {/* <motion.a
-              href="/uraan/applicants"
-              whileHover={{ scale: 1.05, y: -5 }}
-              whileTap={{ scale: 0.95 }}
-              className="relative inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-500 text-white font-semibold rounded-full shadow-lg hover:shadow-2xl text-base md:text-lg overflow-hidden group"
-            >
-              <Users className="w-5 h-5" />
-              <span className="relative z-10">View All Applicants</span>
-            </motion.a> */}
-          </motion.div>
         </div>
       </section>
 

@@ -1,33 +1,16 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 
 const Footer = () => {
-  // const quickLinks = [
-  //   { name: 'Home', href: '/' },
-  //   { name: 'About Us', href: '/about' },
-  //   { name: 'Programs', href: '/programs' },
-  //   { name: 'Working Groups', href: '/working-groups' },
-  //   { name: 'Focus Areas', href: '/focus-areas' },
-  //   { name: 'Future Plans', href: '/future-plans' },
-  // ];
-
-  // const getInvolved = [
-  //   { name: 'Partnerships', href: '/get-involved#partnerships' },
-  //   { name: 'Fellowships', href: '/get-involved#fellowships' },
-  //   { name: 'Grants', href: '/get-involved#grants' },
-  //   { name: 'Volunteer', href: '/get-involved#volunteer' },
-  //   { name: 'Contact Us', href: '/get-involved#contact' },
-  // ];
-
-  // const resources = [
-  //   { name: 'Publications', href: '#' },
-  //   { name: 'News & Events', href: '#' },
-  //   { name: 'Policy Briefs', href: '#' },
-  //   { name: 'Annual Reports', href: '#' },
-  //   { name: 'Media Kit', href: '#' },
-  // ];
+  const quickLinks = [
+    { name: 'Home', href: '/' },
+    { name: 'About Us', href: '/about' },
+    { name: 'Focus Areas', href: '/focus-areas' },
+    { name: 'Vision 2030', href: '/future-plans' },
+    { name: 'Uraan', href: '/uraan' },
+    { name: 'Applicants', href: '/uraan/applicants' },
+  ];
 
   const socialMedia = [
     {
@@ -90,12 +73,7 @@ const Footer = () => {
         <div className="flex flex-col items-center text-center mb-12">
           {/* About Section */}
           <div className="w-full">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mb-6"
-            >
+            <div className="mb-6">
               <div className="mb-4 flex flex-col items-center">
                 <div className="items-center gap-0 shadow-lg rounded-lg overflow-hidden inline-flex mb-3">
                   <div className="h-14 w-14 relative bg-white p-2 flex-shrink-0">
@@ -116,9 +94,17 @@ const Footer = () => {
               </p>
 
               {/* Quick Links */}
-              <div className="flex gap-4 mb-6 justify-center">
+              <div className="flex flex-wrap gap-4 mb-6 justify-center">
                 <a href="/" className="text-gray-400 hover:text-emerald-400 transition-colors text-sm font-medium">
                   Home
+                </a>
+                <span className="text-gray-600">|</span>
+                <a href="/about" className="text-gray-400 hover:text-emerald-400 transition-colors text-sm font-medium">
+                  About
+                </a>
+                <span className="text-gray-600">|</span>
+                <a href="/future-plans" className="text-gray-400 hover:text-emerald-400 transition-colors text-sm font-medium">
+                  Vision 2030
                 </a>
                 <span className="text-gray-600">|</span>
                 <a href="/uraan" className="text-gray-400 hover:text-emerald-400 transition-colors text-sm font-medium">
@@ -129,15 +115,10 @@ const Footer = () => {
                   Applicants
                 </a>
               </div>
-            </motion.div>
+            </div>
 
             {/* Social Media */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-            >
+            <div>
               <h4 className="text-sm font-semibold mb-4">Follow Us</h4>
               <div className="flex gap-3 justify-center">
                 {socialMedia.map((social) => (
@@ -151,7 +132,7 @@ const Footer = () => {
                   </a>
                 ))}
               </div>
-            </motion.div>
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -225,13 +206,7 @@ const Footer = () => {
         </div>
 
         {/* Contact Info */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-          className="border-t border-gray-700 pt-8 mb-8"
-        >
+        <div className="border-t border-gray-700 pt-8 mb-8">
           <div className="flex flex-col md:flex-row gap-8 justify-center items-center">
             <div className="flex items-start gap-3">
               <svg className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -256,18 +231,15 @@ const Footer = () => {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Bottom Bar */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.6 }}
-          className="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-center items-center gap-4"
-        >
-          <p className="text-gray-400 text-sm text-center md:text-left">
+        <div className="border-t border-gray-700 pt-8 flex flex-col justify-center items-center gap-2">
+          <p className="text-gray-400 text-sm text-center">
             © {new Date().getFullYear()} NCSIET-PK. All rights reserved.
+          </p>
+          <p className="text-gray-400 text-sm text-center">
+            Design and developed by <a href="https://www.auctosai.com" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-emerald-300 transition-colors">Auctos AI</a>.
           </p>
           {/* <div className="flex gap-6">
             <a href="#" className="text-gray-400 hover:text-emerald-400 transition-colors text-sm">
@@ -280,7 +252,7 @@ const Footer = () => {
               Sitemap
             </a>
           </div> */}
-        </motion.div>
+        </div>
       </div>
     </footer>
   );
